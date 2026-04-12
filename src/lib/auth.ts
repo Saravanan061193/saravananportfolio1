@@ -21,9 +21,9 @@ export async function verifyToken(token: string) {
   }
 }
 
-export async function getSession() {
+export async function getSession(): Promise<{ id: string; username: string } | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get("admin_session")?.value;
   if (!token) return null;
-  return await verifyToken(token);
+  return (await verifyToken(token)) as { id: string; username: string } | null;
 }
