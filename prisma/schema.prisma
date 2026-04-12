@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  username String @unique
+  password String // Hashed
+}
+
+model PortfolioContent {
+  id      Int    @id @default(1)
+  content String // JSON Stringified
+}

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-levitation-purple: #a855f7;
+  --color-levitation-cyan: #06b6d4;
+  --color-deep-space-black: #030303;
+  --color-background: #000000;
+  --color-foreground: #ededed;
+  
+  --font-sans: var(--font-inter);
+  --font-oswald: var(--font-oswald);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: var(--color-levitation-purple);
+  color: #000;
+}
